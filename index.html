@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetOps — Control planes for AI systems</title>
+  <meta name="description" content="GetOps builds self-hosted control planes for the model lifecycle and the tool lifecycle: auditable, reproducible systems for AI operations.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/">GetOps<span>.net</span></a>
+      <nav class="topnav" aria-label="Elsewhere">
+        <a href="https://getops.org/">getops.org <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/jpeckenpaugh">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">Control planes for AI systems</h1>
+        <p class="lede">
+          Self-hosted reference implementations for the model lifecycle and the
+          tool lifecycle. Auditable, reproducible, and runnable end to end on
+          Docker Compose.
+        </p>
+      </section>
+
+      <section id="modelops" class="system" aria-labelledby="modelops-title">
+        <div class="system-header">
+          <div>
+            <p class="eyebrow">Model lifecycle</p>
+            <h2 id="modelops-title">ModelOps Lab</h2>
+            <p class="summary">
+              Versioned datasets, deterministic training, MLflow tracking,
+              policy-gated promotion, FastAPI serving, drift monitoring,
+              retraining, and rollback.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn-primary" href="https://mo-lab.livive.net/">Project site <span aria-hidden="true">↗</span></a>
+            <a class="btn-secondary" href="https://github.com/jpeckenpaugh/mo-lab-livive-net">Repository <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="diagram-frame">
+          <svg class="arch-svg" viewBox="0 0 920 220" role="img" aria-labelledby="modelops-diagram-title modelops-diagram-desc">
+            <title id="modelops-diagram-title">ModelOps Lab architecture</title>
+            <desc id="modelops-diagram-desc">Pipeline from Versioned Data to Deterministic Train, MLflow Evaluate, Policy Gate, FastAPI Serve, and Drift Monitor, with a retrain loop from Monitor back to Train and a rollback path from Policy Gate back to Serve.</desc>
+            <defs>
+              <marker id="arrow-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" class="svg-arrow-fill"/>
+              </marker>
+              <marker id="arrow-m-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" class="svg-accent-fill"/>
+              </marker>
+            </defs>
+
+            <!-- Forward edges -->
+            <line x1="138" y1="74" x2="170" y2="74" class="svg-edge" marker-end="url(#arrow-m)"/>
+            <line x1="292" y1="74" x2="324" y2="74" class="svg-edge" marker-end="url(#arrow-m)"/>
+            <line x1="446" y1="74" x2="478" y2="74" class="svg-edge" marker-end="url(#arrow-m)"/>
+            <line x1="600" y1="74" x2="632" y2="74" class="svg-edge" marker-end="url(#arrow-m)"/>
+            <line x1="754" y1="74" x2="786" y2="74" class="svg-edge" marker-end="url(#arrow-m)"/>
+
+            <!-- Rollback path: Serve -> Promote -->
+            <path d="M 693 106 L 693 142 L 539 142 L 539 109" class="svg-edge-dashed" marker-end="url(#arrow-m-accent)"/>
+            <text x="616" y="135" text-anchor="middle" class="svg-label-accent">rollback model</text>
+
+            <!-- Retrain loop: Drift Monitor -> Train -->
+            <path d="M 848 106 L 848 184 L 231 184 L 231 109" class="svg-edge-dashed" marker-end="url(#arrow-m-accent)"/>
+            <text x="539" y="177" text-anchor="middle" class="svg-label-accent">drift detected → retrain</text>
+
+            <!-- Nodes -->
+            <g class="svg-node">
+              <rect x="16" y="42" width="122" height="64" rx="6"/>
+              <text x="77" y="69" text-anchor="middle" class="svg-node-title">Data</text>
+              <text x="77" y="88" text-anchor="middle" class="svg-node-sub">Versioned inputs</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="170" y="42" width="122" height="64" rx="6"/>
+              <text x="231" y="69" text-anchor="middle" class="svg-node-title">Train</text>
+              <text x="231" y="88" text-anchor="middle" class="svg-node-sub">Deterministic run</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="324" y="42" width="122" height="64" rx="6"/>
+              <text x="385" y="69" text-anchor="middle" class="svg-node-title">Evaluate</text>
+              <text x="385" y="88" text-anchor="middle" class="svg-node-sub">MLflow tracking</text>
+            </g>
+
+            <g class="svg-node svg-node-gate">
+              <rect x="478" y="42" width="122" height="64" rx="6"/>
+              <text x="539" y="69" text-anchor="middle" class="svg-node-title">Promote</text>
+              <text x="539" y="88" text-anchor="middle" class="svg-node-sub">Policy gate</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="632" y="42" width="122" height="64" rx="6"/>
+              <text x="693" y="69" text-anchor="middle" class="svg-node-title">Serve</text>
+              <text x="693" y="88" text-anchor="middle" class="svg-node-sub">FastAPI endpoint</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="786" y="42" width="122" height="64" rx="6"/>
+              <text x="847" y="69" text-anchor="middle" class="svg-node-title">Monitor</text>
+              <text x="847" y="88" text-anchor="middle" class="svg-node-sub">Drift checks</text>
+            </g>
+          </svg>
+        </figure>
+
+        <dl class="meta-strip">
+          <div><dt>Runtime</dt><dd>Docker Compose</dd></div>
+          <div><dt>Stack</dt><dd>Python 3.12 · FastAPI · MLflow · PostgreSQL</dd></div>
+          <div><dt>Contract</dt><dd>Versioned data → restored model</dd></div>
+        </dl>
+      </section>
+
+      <section id="toolops" class="system" aria-labelledby="toolops-title">
+        <div class="system-header">
+          <div>
+            <p class="eyebrow">Tool lifecycle</p>
+            <h2 id="toolops-title">Tool Ops</h2>
+            <p class="summary">
+              A versioned registry with manifests and digests, sandboxed
+              evaluation suites, a human promotion gate, audit trail, and
+              rollback—exposing approved tools through one authenticated gateway.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn-primary" href="https://tool-ops.livive.net/">Project site <span aria-hidden="true">↗</span></a>
+            <a class="btn-secondary" href="https://github.com/jpeckenpaugh/tool-ops-livive-net">Repository <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="diagram-frame">
+          <svg class="arch-svg" viewBox="0 0 920 245" role="img" aria-labelledby="toolops-diagram-title toolops-diagram-desc">
+            <title id="toolops-diagram-title">Tool Ops architecture</title>
+            <desc id="toolops-diagram-desc">Pipeline from Versioned Registry to Sandboxed Eval, Human Promotion Gate, and Authenticated Gateway, which exposes tools to Hosted MCP Servers and Isolated CLI Adapters while writing to an Append-only Audit Trail with Revoke and Rollback.</desc>
+            <defs>
+              <marker id="arrow-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" class="svg-arrow-fill"/>
+              </marker>
+              <marker id="arrow-t-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" class="svg-accent-fill"/>
+              </marker>
+            </defs>
+
+            <!-- Forward edges -->
+            <line x1="156" y1="86" x2="196" y2="86" class="svg-edge" marker-end="url(#arrow-t)"/>
+            <line x1="336" y1="86" x2="376" y2="86" class="svg-edge" marker-end="url(#arrow-t)"/>
+            <line x1="516" y1="86" x2="556" y2="86" class="svg-edge" marker-end="url(#arrow-t)"/>
+
+            <!-- Branch from Gateway to MCP and CLI -->
+            <path d="M 696 72 L 732 72 L 732 48 L 758 48" class="svg-edge" marker-end="url(#arrow-t)"/>
+            <path d="M 696 100 L 732 100 L 732 124 L 758 124" class="svg-edge" marker-end="url(#arrow-t)"/>
+
+            <!-- Audit trail & revoke -->
+            <path d="M 626 118 L 626 192 L 502 192" class="svg-edge-dashed" marker-end="url(#arrow-t-accent)"/>
+            <path d="M 358 192 L 86 192 L 86 121" class="svg-edge-dashed" marker-end="url(#arrow-t-accent)"/>
+            <text x="220" y="184" text-anchor="middle" class="svg-label-accent">revoke / rollback</text>
+
+            <!-- Nodes -->
+            <g class="svg-node">
+              <rect x="16" y="54" width="140" height="64" rx="6"/>
+              <text x="86" y="81" text-anchor="middle" class="svg-node-title">Registry</text>
+              <text x="86" y="100" text-anchor="middle" class="svg-node-sub">Manifests &amp; digests</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="196" y="54" width="140" height="64" rx="6"/>
+              <text x="266" y="81" text-anchor="middle" class="svg-node-title">Evaluate</text>
+              <text x="266" y="100" text-anchor="middle" class="svg-node-sub">Sandboxed suites</text>
+            </g>
+
+            <g class="svg-node svg-node-gate">
+              <rect x="376" y="54" width="140" height="64" rx="6"/>
+              <text x="446" y="81" text-anchor="middle" class="svg-node-title">Approve</text>
+              <text x="446" y="100" text-anchor="middle" class="svg-node-sub">Human gate</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="556" y="54" width="140" height="64" rx="6"/>
+              <text x="626" y="81" text-anchor="middle" class="svg-node-title">Gateway</text>
+              <text x="626" y="100" text-anchor="middle" class="svg-node-sub">Auth &amp; routing</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="758" y="18" width="146" height="58" rx="6"/>
+              <text x="831" y="43" text-anchor="middle" class="svg-node-title">MCP Servers</text>
+              <text x="831" y="61" text-anchor="middle" class="svg-node-sub">Hosted tools</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="758" y="96" width="146" height="58" rx="6"/>
+              <text x="831" y="121" text-anchor="middle" class="svg-node-title">CLI Adapters</text>
+              <text x="831" y="139" text-anchor="middle" class="svg-node-sub">Isolated execution</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="358" y="164" width="144" height="56" rx="6"/>
+              <text x="430" y="188" text-anchor="middle" class="svg-node-title">Audit Trail</text>
+              <text x="430" y="206" text-anchor="middle" class="svg-node-sub">Append-only log</text>
+            </g>
+          </svg>
+        </figure>
+
+        <dl class="meta-strip">
+          <div><dt>Runtime</dt><dd>Docker Compose</dd></div>
+          <div><dt>Stack</dt><dd>Python 3.12 · FastAPI · SQLite</dd></div>
+          <div><dt>Contract</dt><dd>Register → expose → revoke</dd></div>
+        </dl>
+      </section>
+
+      <section class="principles" aria-labelledby="principles-title">
+        <h2 id="principles-title" class="principles-heading">Operating constraints</h2>
+        <div class="principles-grid">
+          <div>
+            <h3>Self-hosted</h3>
+            <p>The full stack runs on your infrastructure, not ours.</p>
+          </div>
+          <div>
+            <h3>Auditable</h3>
+            <p>Digests, promotion gates, and an append-only trail.</p>
+          </div>
+          <div>
+            <h3>Reproducible</h3>
+            <p>Deterministic builds from versioned inputs.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>GetOps.net — Control planes for AI systems</p>
+      <nav aria-label="Footer">
+        <a href="https://getops.org/">getops.org</a>
+        <a href="https://github.com/jpeckenpaugh">GitHub</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
